@@ -1,0 +1,233 @@
+body {
+  margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  background: linear-gradient(135deg, #000000, #101d21, #000000); /* Dark Mode */
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  transition: background 0.5s ease, color 0.5s ease;
+  overflow-x: hidden;
+}
+
+/* Light Mode */
+body.light-mode {
+  background: linear-gradient(135deg, #fdfbfb, #ebedee);
+  color: #222;
+}
+
+/* 🔘 Toggle Button */
+.toggle-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  height: 45px;
+  width: 45px; /* start as circle */
+  background: #00eaff;
+  color: #111;
+  border: none;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0, 234, 255, 0.5);
+  transition: all 0.4s ease;
+  z-index: 999;
+  overflow: hidden; /* hide text when collapsed */
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 15px;
+}
+
+.toggle-btn span {
+  margin-left: 8px;
+  opacity: 0; /* hidden until hover */
+  transition: opacity 0.3s ease;
+}
+
+/* On hover → expand & show text */
+.toggle-btn:hover {
+  width: 160px; /* expand into pill */
+  justify-content: flex-start;
+  padding-left: 15px;
+  background: #ffcc00;
+  color: #000;
+  transform: scale(1.05);
+}
+
+.toggle-btn:hover span {
+  opacity: 1; /* reveal text */
+}
+
+/* Main slider */
+.slider-container {
+  position: relative;
+  width: 90%;
+  max-width: 950px;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 30px 40px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  background: rgba(0, 0, 0, 0.3);
+  transition: background 0.5s ease, box-shadow 0.5s ease;
+}
+
+body.light-mode .slider-container {
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+#mainImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.6s ease-in-out, transform 0.4s ease-in-out;
+}
+
+#mainImage:hover {
+  transform: scale(1.03);
+  opacity: 0.95;
+}
+
+/* Arrows */
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  color: white;
+  font-size: 34px;
+  cursor: pointer;
+  padding: 14px;
+  border-radius: 50%;
+  z-index: 999;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.4);
+}
+
+.arrow:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-50%) scale(1.1);
+}
+
+body.light-mode .arrow {
+  background: rgba(0, 0, 0, 0.15);
+  color: #111;
+}
+
+.left {
+  left: 18px;
+}
+
+.right {
+  right: 18px;
+}
+
+/* Caption styling */
+#caption {
+  font-size: 20px;
+  margin: 12px 0 20px 0;
+  color: #00eaff;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+
+#caption:hover {
+  color: #ffcc00;
+}
+
+body.light-mode #caption {
+  color: #333;
+  text-shadow: none;
+}
+
+/* Thumbnails */
+.thumbnail-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+
+.thumbnail {
+  width: 90px;
+  height: 65px;
+  object-fit: cover;
+  cursor: pointer;
+  border: 3px solid transparent;
+  border-radius: 10px;
+  transition: transform 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+.thumbnail:hover {
+  transform: scale(1.12) rotate(1deg);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+.thumbnail.active {
+  border: 3px solid #00eaff;
+  box-shadow: 0 6px 20px rgba(0, 234, 255, 0.7);
+  transform: scale(1.1);
+}
+
+body.light-mode .thumbnail.active {
+  border: 3px solid #ffcc00;
+  box-shadow: 0 6px 20px rgba(255, 204, 0, 0.7);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .slider-container {
+    height: 380px;
+    margin: 20px 30px;
+  }
+
+  .arrow {
+    font-size: 28px;
+    padding: 10px;
+  }
+
+  .thumbnail {
+    width: 75px;
+    height: 55px;
+  }
+
+  #caption {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 480px) {
+  .slider-container {
+    height: 280px;
+    margin: 15px 20px;
+  }
+
+  .arrow {
+    font-size: 24px;
+    padding: 8px;
+  }
+
+  .thumbnail {
+    width: 60px;
+    height: 45px;
+  }
+
+  #caption {
+    font-size: 15px;
+  }
+}

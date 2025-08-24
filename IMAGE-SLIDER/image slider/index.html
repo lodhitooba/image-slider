@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Slider</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 🌙 / ☀️ Dark Mode Toggle -->
+  <div class="toggle-container">
+    <button id="darkModeToggle" class="toggle-btn">
+      <span class="toggle-circle"></span>
+    </button>
+  </div>
+
+  <!-- Slider Wrapper (arrows + container) -->
+  <div class="slider-wrapper">
+    <!-- Arrow buttons -->
+    <button class="arrow left" id="prevBtn">&#10094;</button>
+
+    <!-- Main Slider -->
+    <div class="slider-container">
+      <img id="mainImage" src="images/1.jpg" alt="Main Preview">
+    </div>
+
+    <button class="arrow right" id="nextBtn">&#10095;</button>
+  </div>
+
+  <!-- Caption -->
+  <div id="caption">Image 1</div>
+
+  <!-- Thumbnails -->
+  <div class="thumbnail-container">
+    <img src="images/1.jpg" class="thumbnail active" alt="Thumbnail 1">
+    <img src="images/2.jpg" class="thumbnail" alt="Thumbnail 2">
+    <img src="images/3.jpg" class="thumbnail" alt="Thumbnail 3">
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
